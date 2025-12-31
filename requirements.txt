@@ -1,0 +1,6 @@
+requests
+beautifulsoup4
+csv  # Built-in, but listed for clarity
+pandas  # Optional, for better CSV handling
+
+selenium  # Optional, uncomment if needed for JS sites
