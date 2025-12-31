@@ -1,0 +1,59 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scholarships Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">Scholarships</h1>
+
+    <!-- Filter Form -->
+    <form method="get" class="mb-4">
+        <div class="row">
+            <div class="col-md-4">
+                <input type="text" name="degree" class="form-control" placeholder="Filter by degree">
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="location" class="form-control" placeholder="Filter by location">
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="funding" class="form-control" placeholder="Filter by funding">
+            </div>
+        </div>
+        <div class="mt-2">
+            <button type="submit" class="btn btn-primary">Apply Filters</button>
+        </div>
+    </form>
+
+    <!-- Scholarships Table -->
+    <table class="table table-bordered table-striped">
+        <thead class="table-light">
+            <tr>
+                <th>Title</th>
+                <th>Degree</th>
+                <th>Funding</th>
+                <th>Eligibility</th>
+                <th>Location</th>
+                <th>Deadline</th>
+                <th>Link</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in scholarships %}
+            <tr>
+                <td>{{ s.title }}</td>
+                <td>{{ s.degree }}</td>
+                <td>{{ s.funding }}</td>
+                <td>{{ s.eligibility }}</td>
+                <td>{{ s.location }}</td>
+                <td>{{ s.deadline if s.deadline != 'NaT' else 'N/A' }}</td>
+                <td><a href="{{ s.link }}" target="_blank">Apply</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
